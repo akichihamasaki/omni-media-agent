@@ -16,11 +16,7 @@ Account（账号）
 ├── id, platform(xhs/douyin), nickname, vertical(垂类: 动物/地理/…)
 ├── credential_ref（加密凭证引用）
 ├── config: 发布频率、时段、风格模板、是否需人工审核
-<<<<<<< HEAD
 └── status: active（paused / risk_controlled 为规划值；字段存在但未读写，暂停/风控未实现）
-=======
-└── status: active / paused / risk_controlled
->>>>>>> origin/main
 
 ContentJob（内容工单，一次"选题→发布"的完整执行）
 ├── id, account_id, status（状态机，见 §4）
@@ -76,20 +72,13 @@ PENDING → RESEARCHING → DRAFTING → REVIEWING
 
 节点抛异常时从 LangGraph 检查点取回最后一次成功的状态再落库，主体、素材、草稿不会随异常一起丢掉。LLM 调用本身在客户端层面重试：读超时、连接中断与 429/5xx 按指数退避重试 3 次（`OMNI_LLM_TIMEOUT` 调单次超时，默认 120 秒），4xx 拒绝不重试。
 
-<<<<<<< HEAD
 **断点续跑限制（本周期暂缓持久化检查点）**：LangGraph 检查点当前用 `MemorySaver`（进程内存），不做跨进程持久化；进程崩溃后无法从中间节点续跑，只能靠 `content_jobs.state_json`（手工序列化）支撑控制台展示与 `approve`/`retry` 重放。本周期不引入 SQLite / PostgreSQL Checkpointer。后续实现真正的崩溃恢复前，需先落实：① 任务幂等——发布按 `job_id` 幂等，已由 `publish_claim_token` 抢注 + `publish_records.job_id` 唯一约束保障；② 重复发布——XHS 提交后结果未知进入 `ALERT`，禁止自动重试，恢复时需先人工对账避免重复发帖；③ 状态一致性——检查点状态与 `state_json` 落库可能不一致，需明确以 `content_jobs` 为权威；已被认领或终态的 job 不得被恢复 worker 覆盖（现有 `_reconcile_xhs_state` / `JobProgressRecorder._may_write` 已做该保护）。
 
-=======
->>>>>>> origin/main
 ## 5. 账号矩阵管理（Account Hub）
 
 - **凭证安全**：Cookie / token 使用对称加密（如 Fernet / KMS）落库，密钥通过环境变量注入，仓库零明文。
 - **风控策略**：每账号独立的发布频率上限、时段窗口、随机抖动；发布后间隔随机化，降低行为特征。
-<<<<<<< HEAD
 - **账号健康**（未实现）：发布失败率、登录态有效性、平台风控信号（验证/限流）聚合为健康分，低于阈值自动暂停并告警。
-=======
-- **账号健康**：发布失败率、登录态有效性、平台风控信号（验证/限流）聚合为健康分，低于阈值自动暂停并告警。
->>>>>>> origin/main
 
 ## 6. 发布适配层（Publisher Adapter）
 
@@ -108,11 +97,7 @@ class PublisherAdapter(Protocol):
 ## 7. 调度（Scheduler）
 
 - 每账号一条 cron 配置（如 `0 9 * * *` 每日 9 点），触发创建 ContentJob 入队。
-<<<<<<< HEAD
 - 进程内 APScheduler（BackgroundScheduler + CronTrigger）按账号注册 cron 任务，无队列 / Redis / Celery。
-=======
-- 队列 + worker 模式（如 Celery / Dramatiq / 轻量自研），worker 并发执行多个账号的流水线。
->>>>>>> origin/main
 - 错峰：同一批次多账号任务加入随机延迟（5-30 分钟）。
 
 ## 8. 技术选型建议
@@ -120,21 +105,13 @@ class PublisherAdapter(Protocol):
 | 模块 | 建议 |
 | --- | --- |
 | 语言/框架 | Python 3.12 + FastAPI（管理台 API） |
-<<<<<<< HEAD
 | Agent 编排 | LangGraph（StateGraph；当前用 MemorySaver 内存检查点，状态持久化靠手工 state_json 落库） |
-=======
-| Agent 编排 | LangGraph（Checkpoint 持久化天然契合状态机） |
->>>>>>> origin/main
 | 任务队列 | PostgreSQL + 轻量队列（或 Dramatiq + Redis） |
 | 存储 | PostgreSQL（业务数据） + S3 兼容对象存储（本地 MinIO，存生成的图片素材） |
 | 搜索 | Tavily / SerpAPI / 自采搜索源 |
 | 生图 | OpenAI GPT Image（默认 `gpt-image-2`），产物落对象存储 |
 | 浏览器自动化 | Playwright（发布 adapter） |
-<<<<<<< HEAD
 | 前端 | React 19 + Vite 管理台（账号管理、审核队列、数据看板） |
-=======
-| 前端 | Next.js 管理台（账号管理、审核队列、数据看板） |
->>>>>>> origin/main
 
 ## 9. 目录结构（规划）
 
