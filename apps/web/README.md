@@ -12,7 +12,11 @@ Node.js 20 · React 19 + TypeScript · Vite 7.2.4 · Tailwind CSS 3.4.19 · shad
 | --- | --- |
 | `/dashboard` | KPI 概览、状态机流水线、7 日发布趋势、账号健康、告警事件流 |
 | `/accounts` | 账号矩阵：24h cron 调度泳道时间线、配置卡、详情抽屉、手动触发 |
+<<<<<<< HEAD
 | `/jobs` | 内容工单：10 态 chips 过滤 + 表格/看板双视图 + 工单详情抽屉 |
+=======
+| `/jobs` | 内容工单：9 态 chips 过滤 + 表格/看板双视图 + 工单详情抽屉 |
+>>>>>>> origin/main
 | `/review` | 审核工作台：FIFO 队列 + 小红书/抖音皮肤化草稿预览 + A/R 快捷键审批 |
 
 ## 本地运行
@@ -21,7 +25,10 @@ Node.js 20 · React 19 + TypeScript · Vite 7.2.4 · Tailwind CSS 3.4.19 · shad
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # 产物 dist/
+<<<<<<< HEAD
 npm test           # Vitest 单元/组件测试
+=======
+>>>>>>> origin/main
 ```
 
 ## 关于 src/components/ui/（重要）

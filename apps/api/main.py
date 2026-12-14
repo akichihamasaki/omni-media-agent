@@ -59,7 +59,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=list(get_settings().cors_origins),
     allow_credentials=False,
+<<<<<<< HEAD
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+=======
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+>>>>>>> origin/main
     allow_headers=["Content-Type"],
 )
 app.include_router(account_credentials.router)

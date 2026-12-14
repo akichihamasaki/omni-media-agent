@@ -19,11 +19,16 @@ Use four-space indentation, type hints, and PEP 8 naming in Python: `snake_case`
 
 ## Testing Guidelines
 
+<<<<<<< HEAD
 Pytest and `pytest-asyncio` drive backend tests. Name files `test_<area>.py` and tests `test_<behavior>`. Reuse `tests/conftest.py`, which isolates tests in temporary SQLite storage and forces mock integrations. Add regression coverage for API status transitions, schemas, schedulers, and pipeline changes. Frontend tests run via Vitest (`npm test` in `apps/web`); at minimum run lint, build, and tests for UI changes.
+=======
+Pytest and `pytest-asyncio` drive backend tests. Name files `test_<area>.py` and tests `test_<behavior>`. Reuse `tests/conftest.py`, which isolates tests in temporary SQLite storage and forces mock integrations. Add regression coverage for API status transitions, schemas, schedulers, and pipeline changes. No frontend test runner is configured; at minimum run lint and build for UI changes.
+>>>>>>> origin/main
 
 ## Commit & Pull Request Guidelines
 
 Follow the repository's Conventional Commit pattern, such as `feat(web): add review filters`, `fix(api): reject invalid state`, or `docs: clarify setup`. Keep commits focused. Pull requests should explain intent and validation performed, link relevant issues, note configuration or migration effects, and include screenshots for visible UI changes. Never commit secrets or platform credentials; copy `.env.example` locally and use environment variables.
+<<<<<<< HEAD
 
 ## Agent skills
 
@@ -38,3 +43,5 @@ Five canonical triage roles using the default label strings (`needs-triage`, `ne
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` plus `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+=======
+>>>>>>> origin/main

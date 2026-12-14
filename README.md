@@ -121,7 +121,11 @@ docker compose up -d minio    # 控制台 http://localhost:9001
 
 ```
 ├── core/               # Agent 核心：模型、流水线图、节点、工具适配
+<<<<<<< HEAD
 │   ├── models/         # Pydantic DTO + SQLAlchemy 表（10 态工单状态机）
+=======
+│   ├── models/         # Pydantic DTO + SQLAlchemy 表（9 态工单状态机）
+>>>>>>> origin/main
 │   ├── storage/        # 图片对象存储（MinIO / S3 兼容）
 │   └── agents/         # LangGraph 流水线（选题→去重→检索→配图→撰稿→评审→发布）
 ├── apps/
@@ -129,7 +133,11 @@ docker compose up -d minio    # 控制台 http://localhost:9001
 │   ├── worker/         # APScheduler 调度进程（cron 按账号触发流水线）
 │   └── web/            # React 管理台前端（见下节）
 ├── configs/            # accounts.yaml 字段示例（运行时账号存于数据库，由管理台增删）
+<<<<<<< HEAD
 ├── tests/              # pytest（21 个测试文件、约 190 个用例；另有前端 Vitest 用例）
+=======
+├── tests/              # pytest（20 项：schemas / 去重 / 状态机 / API / 调度）
+>>>>>>> origin/main
 └── docs/               # 架构与决策文档
 ```
 
@@ -139,11 +147,19 @@ docker compose up -d minio    # 控制台 http://localhost:9001
 
 - **技术栈**：Node 20 · React 19 + TypeScript · Vite 7 · Tailwind CSS 3.4 · shadcn/ui · framer-motion · @tanstack/react-query（10s 轮询）· react-router v7
 - **四个页面**：
+<<<<<<< HEAD
   - `/dashboard` — KPI 概览、10 态状态机流水线可视化、7 日发布趋势、账号健康卡（配额环 + cron 倒计时）、告警事件流
   - `/accounts` — 账号矩阵：24h cron 调度泳道时间线、配置卡网格（关键词/风格/配额）、详情抽屉（可改推文语言）、手动触发
   - `/jobs` — 内容工单：状态 chips 多选过滤 + 表格/看板双视图（卡片跨列 FLIP 动画）+ 560px 详情抽屉
   - `/review` — 人工审核工作台：FIFO 队列（等待时长 / ←→ 键盘切换）+ 小红书/抖音皮肤化草稿预览 + AI 评分/素材版权面板 + A/R 快捷键审批（409 冲突感知）
 - **本地运行**：`cd apps/web && npm install && npm run dev`（详见 [apps/web/README.md](apps/web/README.md)；`src/components/ui/` 为 shadcn 原版组件、未随源码提交，按该 README 一键再生）
+=======
+  - `/dashboard` — KPI 概览、9 态状态机流水线可视化、7 日发布趋势、账号健康卡（配额环 + cron 倒计时）、告警事件流
+  - `/accounts` — 账号矩阵：24h cron 调度泳道时间线、配置卡网格（关键词/风格/配额）、详情抽屉（可改推文语言）、手动触发
+  - `/jobs` — 内容工单：状态 chips 多选过滤 + 表格/看板双视图（卡片跨列 FLIP 动画）+ 560px 详情抽屉
+  - `/review` — 人工审核工作台：FIFO 队列（等待时长 / ←→ 键盘切换）+ 小红书/抖音皮肤化草稿预览 + AI 评分/素材版权面板 + A/R 快捷键审批（409 冲突感知）
+- **本地运行**：`cd apps/web && npm install && npm run dev`（详见 [apps/web/README.md](apps/web/README.md)；`src/components/ui/` 为 shadcn 原版组件，按该 README 一键再生）
+>>>>>>> origin/main
 - **对接后端**：`VITE_API_BASE=http://localhost:8000 npm run dev`，或同源反代 `/api`
 
 ## 合规说明
@@ -156,7 +172,12 @@ docker compose up -d minio    # 控制台 http://localhost:9001
 - [x] LLM-as-Judge 质量闸门（三维打分 + 自动修订，上限 2 次）
 - [x] 调度器与状态机持久化（APScheduler cron + LangGraph 状态机落库）
 - [x] 管理台前端（Dashboard / Accounts / Jobs / Review 四页）
+<<<<<<< HEAD
 - [x] 小红书发布适配层（Playwright 图文笔记 + 幂等发布 + 人工扫码重登录）
 - [ ] 抖音发布适配层（占位，未实现）
 - [x] 账号矩阵管理 + 加密凭证存储
+=======
+- [ ] 小红书 / 抖音发布适配层（当前为 Mock adapter）
+- [ ] 账号矩阵管理 + 加密凭证存储
+>>>>>>> origin/main
 - [ ] 数据看板与选题效果回流
