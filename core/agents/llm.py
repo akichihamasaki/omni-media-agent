@@ -11,6 +11,7 @@ import logging
 import os
 import re
 import time
+import uuid
 from typing import Any, Protocol, runtime_checkable
 
 import httpx
@@ -69,12 +70,15 @@ class OpenAICompatibleLLM:
         self._model = model or DEFAULT_MODEL
         self._timeout = timeout or DEFAULT_TIMEOUT
         self._temperature = temperature
+        self._session_id = uuid.uuid4().hex
 
     def _post_chat(self, system: str, prompt: str) -> str:
         url = f"{self._base_url}/chat/completions"
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "omni-media-agent/1.0",
+            "x-opencode-session": self._session_id,
         }
         payload: dict[str, Any] = {
             "model": self._model,
